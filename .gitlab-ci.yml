@@ -18,10 +18,10 @@ run_ansible_playbook:
     - rsync -avz -e "ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" /usr/bin/ansible* ec2-user@$BASTION_HOST:/home/ec2-user/
     - ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ec2-user@$BASTION_HOST "ls -l /home/ec2-user"
     - ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ec2-user@$BASTION_HOST "which python3"
+    - ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ec2-user@$BASTION_HOST "which ansible-playbook"
+    - ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ec2-user@$BASTION_HOST "python3 -c 'import sys; print(sys.path)'"
     - ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ec2-user@$BASTION_HOST \
-      "sudo yum install -y python3-pip && pip3 install --user ansible"
-    - ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ec2-user@$BASTION_HOST \
-      "export PATH=/home/ec2-user:\$PATH:/home/ec2-user/.local/bin; export GITLAB_TOKEN='$GITLAB_TOKEN'; export GITLAB_USER='$GITLAB_USER'; \
-      /home/ec2-user/ansible-playbook /home/ec2-user/playbook.yml"
+      "export PATH=$PATH:/home/ec2-user/.local/bin; export GITLAB_TOKEN='$GITLAB_TOKEN'; export GITLAB_USER='$GITLAB_USER'; \
+      ansible-playbook /home/ec2-user/playbook.yml"
   rules:
     - when: manual
