@@ -1,11 +1,11 @@
 stages:
-  - check_and_deploy
+  - deploy
 
-check_and_deploy:
-  stage: check_and_deploy
+deploy:
+  stage: deploy
   image: alpine:latest
   before_script:
-    - apk add --no-cache openssh-client ansible python3
+    - apk add --no-cache openssh-client python3
     - eval $(ssh-agent -s)
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
@@ -17,34 +17,21 @@ check_and_deploy:
   script:
     - |
       ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ec2-user@$BASTION_HOST << EOF
-        echo "Starting checks at $(date)"
+        echo "Starting deployment process at $(date)"
         
-        # Check if Docker is running
-        if ! systemctl is-active --quiet docker; then
-          echo "Docker is not running. Exiting."
-          exit 1
-        fi
-        echo "Docker is running."
-
-        # Check if Nginx is running
-        if ! systemctl is-active --quiet nginx; then
-          echo "Nginx is not running. Exiting."
-          exit 1
-        fi
-        echo "Nginx is running."
-
         # Check if Ansible is installed and accessible
         if ! command -v ansible >/dev/null 2>&1; then
-          echo "Ansible is not installed or not in PATH. Exiting."
-          exit 1
+          echo "Ansible is not installed or not in PATH. Installing Ansible..."
+          sudo yum update -y
+          sudo yum install -y ansible
         fi
         echo "Ansible is installed and accessible."
 
-        # If all checks pass, run the playbook
-        echo "All checks passed. Running Ansible playbook..."
+        # Run the Ansible playbook
+        echo "Running Ansible playbook..."
         ansible-playbook /home/ec2-user/playbook.yml
         
-        echo "Script completed at $(date)"
+        echo "Deployment process completed at $(date)"
       EOF
   rules:
     - when: manual
