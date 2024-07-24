@@ -9,7 +9,7 @@ deploy:
     - eval $(ssh-agent -s)
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
-    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - echo "$ssh_private_key" | tr -d '\r' > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
     - ssh-add ~/.ssh/id_rsa
     - echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
@@ -26,7 +26,7 @@ deploy:
           sudo yum install -y ansible
         fi
         echo "Ansible is installed and accessible."
-
+        
         # Run the Ansible playbook
         echo "Running Ansible playbook..."
         ansible-playbook /home/ec2-user/playbook.yml
