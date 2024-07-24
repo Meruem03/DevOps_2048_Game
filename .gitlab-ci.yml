@@ -38,5 +38,5 @@ check_and_deploy:
         # If all checks pass, run the playbook
         ansible-playbook /home/ec2-user/playbook.yml
       EOF
-  rules:
-    - schedule: "0 * * * *"  # Run every hour
+  only:
+    - schedules
