@@ -15,7 +15,7 @@ run_ansible_playbook:
     - echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
     - chmod 644 ~/.ssh/known_hosts
   script:
-    - ssh -o StrictHostKeyChecking=no ec2-user@$BASTION_HOST \
+    - ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ec2-user@$BASTION_HOST \
       "export GITLAB_TOKEN='$GITLAB_TOKEN'; export GITLAB_USER='$GITLAB_USER'; \
       ansible-playbook /home/ec2-user/playbook.yml"
   rules:
