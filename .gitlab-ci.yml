@@ -5,7 +5,7 @@ run_ansible_playbook:
   stage: deploy
   image: alpine:latest
   before_script:
-    - apk add --no-cache openssh-client
+    - apk add --no-cache openssh-client ansible python3 rsync
     - eval $(ssh-agent -s)
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
@@ -15,8 +15,9 @@ run_ansible_playbook:
     - echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
     - chmod 644 ~/.ssh/known_hosts
   script:
+    - rsync -avz -e "ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" /usr/bin/ansible* ec2-user@$BASTION_HOST:/home/ec2-user/
     - ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ec2-user@$BASTION_HOST \
-      "export GITLAB_TOKEN='$GITLAB_TOKEN'; export GITLAB_USER='$GITLAB_USER'; \
+      "export PATH=/home/ec2-user:\$PATH; export GITLAB_TOKEN='$GITLAB_TOKEN'; export GITLAB_USER='$GITLAB_USER'; \
       ansible-playbook /home/ec2-user/playbook.yml"
   rules:
     - when: manual
