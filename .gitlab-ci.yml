@@ -5,15 +5,14 @@ deploy:
   stage: deploy
   image: alpine:latest
   before_script:
-    - apk add --no-cache openssh-client
+    - apk add --no-cache openssh-client ansible
     - eval $(ssh-agent -s)
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
-    - echo "$ssh_private_key" | base64 -d > ~/.ssh/id_rsa
+    - echo "$ssh_private_key" | tr -d '\r' > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
-    - ssh-keygen -y -f ~/.ssh/id_rsa > ~/.ssh/id_rsa.pub
     - ssh-keyscan -H "$BASTION_HOST" >> ~/.ssh/known_hosts
   script:
-    - ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa ec2-user@"$BASTION_HOST" "ansible-playbook -i inventory.ini /home/ec2-user/playbook.yml"
+    - ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa ec2-user@"$BASTION_HOST" "ansible-playbook -i inventory.ini /home/ec2-user/playbook.yml --private-key ~/.ssh/id_rsa"
   rules:
     - when: manual
