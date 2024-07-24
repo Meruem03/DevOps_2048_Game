@@ -7,7 +7,7 @@ run_ansible_playbook:
   before_script:
     - apk add --no-cache openssh-client ansible
     - eval $(ssh-agent -s)
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - echo "$SSH_PRIVATE_KEY_PART1$SSH_PRIVATE_KEY_PART2$SSH_PRIVATE_KEY_PART3" | tr -d '\r' | ssh-add -
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
     - echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
