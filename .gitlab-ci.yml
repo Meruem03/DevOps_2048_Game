@@ -11,7 +11,9 @@ deploy:
     - chmod 700 ~/.ssh
     - echo "$ssh_private_key" | tr -d '\r' > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan -H "$BASTION_HOST" >> ~/.ssh/known_hosts
   script:
-    - ansible-playbook -i "$BASTION_HOST," -u ec2-user playbook.yml
+    - scp -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa inventory.ini ec2-user@"$BASTION_HOST":~/inventory.ini
+    - ansible-playbook -i inventory.ini -u ec2-user playbook.yml
   rules:
     - when: manual
