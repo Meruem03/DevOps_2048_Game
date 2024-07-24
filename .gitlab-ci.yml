@@ -1,0 +1,18 @@
+stages:
+  - deploy
+
+run_ansible_playbook:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache openssh-client ansible
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+  script:
+    - ssh ec2-user@$BASTION_HOST "ansible-playbook /home/ec2-user/playbook.yml"
+  rules:
+    - when: manual
