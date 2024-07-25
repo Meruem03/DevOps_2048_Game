@@ -5,14 +5,19 @@ deploy:
   stage: deploy
   image: alpine:latest
   before_script:
+    - echo "Installing SSH client..."
     - apk add --no-cache openssh-client
+    - echo "Starting SSH agent..."
     - eval $(ssh-agent -s)
+    - echo "Setting up SSH directory..."
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
-    - ssh-keyscan -H "$BASTION_HOST" > ~/.ssh/known_hosts || true
+    - echo "Adding bastion host to known hosts..."
+    - ssh-keyscan -H "$BASTION_HOST" >> ~/.ssh/known_hosts || true
   script:
+    - echo "Creating file on bastion host..."
     - ssh -o StrictHostKeyChecking=no ec2-user@"$BASTION_HOST" 'touch ~/bastionis_filiali'
   rules:
     - when: manual
