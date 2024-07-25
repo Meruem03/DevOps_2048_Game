@@ -19,7 +19,7 @@ deploy:
   script:
     - echo "Testing connectivity to bastion host..."
     - ping -c 4 "$BASTION_HOST"
-    - echo "Attempting to create file on bastion host..."
-    - ssh -o StrictHostKeyChecking=no ec2-user@"$BASTION_HOST" 'touch ~/bastionis_filiali'
+    - echo "Attempting to create file on bastion host with debug output..."
+    - ssh -vvv -o StrictHostKeyChecking=no ec2-user@"$BASTION_HOST" 'touch ~/bastionis_filiali'
   rules:
     - when: manual
