@@ -20,6 +20,6 @@ deploy:
     - echo "Testing connectivity to bastion host..."
     - ping -c 4 "$BASTION_HOST"
     - echo "Attempting to create file on bastion host with debug output..."
-    - ssh -vvv -o StrictHostKeyChecking=no ec2-user@"$BASTION_HOST" 'touch ~/bastionis_filiali'
+    - ssh -vvv -o StrictHostKeyChecking=no -o ConnectTimeout=10 -o ConnectionAttempts=5 ec2-user@"$BASTION_HOST" 'touch ~/bastionis_filiali'
   rules:
     - when: manual
