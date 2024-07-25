@@ -17,7 +17,9 @@ deploy:
     - echo "Adding bastion host to known hosts..."
     - ssh-keyscan -H "$BASTION_HOST" >> ~/.ssh/known_hosts || true
   script:
-    - echo "Creating file on bastion host..."
+    - echo "Testing connectivity to bastion host..."
+    - ping -c 4 "$BASTION_HOST"
+    - echo "Attempting to create file on bastion host..."
     - ssh -o StrictHostKeyChecking=no ec2-user@"$BASTION_HOST" 'touch ~/bastionis_filiali'
   rules:
     - when: manual
