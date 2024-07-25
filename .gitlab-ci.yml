@@ -13,6 +13,6 @@ deploy:
     - chmod 600 ~/.ssh/id_rsa
     - ssh-keyscan -H "$BASTION_HOST" > ~/.ssh/known_hosts || true
   script:
-    - ssh -o StrictHostKeyChecking=no ec2-user@"$BASTION_HOST" 'echo "vtexavt bostonis filials"'
+    - ssh -o StrictHostKeyChecking=no ec2-user@"$BASTION_HOST" 'touch ~/bastionis_filiali'
   rules:
     - when: manual
