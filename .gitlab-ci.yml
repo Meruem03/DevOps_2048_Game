@@ -1,16 +1,17 @@
 stages:
-  - deploy
+  - test
 
-before_script:
-  - echo "Running before script steps"
-  - sudo yum update -y && sudo yum install -y openssh-clients
-  - mkdir -p ~/.ssh
-  - chmod 700 ~/.ssh
-  - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
-  - chmod 600 ~/.ssh/id_rsa
-  - ssh-keyscan -H $BASTION_HOST >> ~/.ssh/known_hosts
+variables:
+  SSH_PRIVATE_KEY: $SSH_PRIVATE_KEY
 
-deploy:
-  stage: deploy
+test-connect:
+  stage: test
   script:
-    - ssh ec2-user@$BASTION_HOST 'echo "shevedit" > ~/bostonis_filiali'
+    - echo "Running before script steps"
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > id_rsa
+    - chmod 600 id_rsa
+    - mkdir -p ~/.ssh
+    - cp id_rsa ~/.ssh/id_rsa
+    - chmod 700 ~/.ssh
+    - ssh-keyscan -H $BASTION_HOST >> ~/.ssh/known_hosts
+    - ssh -i ~/.ssh/id_rsa ec2-user@$BASTION_HOST 'echo "shevedit" > ~/bostonis_filiali'
