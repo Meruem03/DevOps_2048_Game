@@ -11,7 +11,7 @@ deploy:
     - cp id_rsa ~/.ssh/id_rsa
     - chmod 700 ~/.ssh
     - ssh-keyscan -H $BASTION_HOST >> ~/.ssh/known_hosts
-    - ssh -i id_rsa ec2-user@$BASTION_HOST 'echo "magari xar" > ~/ilia'
+    - ssh -i id_rsa ec2-user@$BASTION_HOST 'echo "hello TBC, it works" > ~/ilia'
     - ssh -i id_rsa ec2-user@$BASTION_HOST 'ansible-playbook -i inventory.ini playbook.yml'
   variables:
     BASTION_HOST: $BASTION_HOST
