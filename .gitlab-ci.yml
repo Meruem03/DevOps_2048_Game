@@ -3,7 +3,7 @@ stages:
 
 before_script:
   - echo "Running before script steps"
-  - apt-get update && apt-get install -y openssh-client
+  - sudo yum update -y && sudo yum install -y openssh-clients
   - mkdir -p ~/.ssh
   - chmod 700 ~/.ssh
   - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
