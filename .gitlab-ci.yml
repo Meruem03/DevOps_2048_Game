@@ -4,8 +4,8 @@ stages:
   - test
 
 before_script:
-  - echo "Installing SSH client..."
-  - apt-get update && apt-get install -y openssh-client
+  - echo "Installing necessary packages..."
+  - apt-get update && apt-get install -y openssh-client iputils-ping
 
 test_ansible:
   stage: test
@@ -21,5 +21,5 @@ test_ansible:
     - ssh-keyscan -H "$BASTION_HOST" >> ~/.ssh/known_hosts || true
     - echo "Testing connectivity to bastion host..."
     - ping -c 4 "$BASTION_HOST"
-    - echo "Checking if Ansible is installed on bastion host..."
+    - echo "Creating file on bastion host..."
     - ssh -o StrictHostKeyChecking=no -o ConnectTimeout=10 -o ConnectionAttempts=5 ec2-user@"$BASTION_HOST" 'touch ~/bostonis_filiali'
