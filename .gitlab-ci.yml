@@ -1,15 +1,14 @@
-image: ruby:3.1
-
 stages:
   - test
 
-before_script:
-  - echo "Installing SSH client..."
-  - apt-get update && apt-get install -y openssh-client
-
-test_ansible:
-  stage: test
-  script:
+test-ansible:
+  image: ruby:3.1
+  variables:
+    GIT_STRATEGY: fetch
+    GIT_SUBMODULE_STRATEGY: recursive
+  before_script:
+    - echo "Installing SSH client..."
+    - apt-get update && apt-get install -y openssh-client
     - echo "Starting SSH agent..."
     - eval $(ssh-agent -s)
     - echo "Setting up SSH directory..."
@@ -19,7 +18,8 @@ test_ansible:
     - chmod 600 ~/.ssh/id_rsa
     - echo "Adding bastion host to known hosts..."
     - ssh-keyscan -H "$BASTION_HOST" >> ~/.ssh/known_hosts || true
-    - echo "Testing connectivity to bastion host..."
-    - ping -c 4 "$BASTION_HOST"
-    - echo "Checking if Ansible is installed on bastion host..."
+  script:
+    - echo "Attempting to create file on bastion host..."
     - ssh -o StrictHostKeyChecking=no -o ConnectTimeout=10 -o ConnectionAttempts=5 ec2-user@"$BASTION_HOST" 'touch ~/bostonis_filiali'
+  only:
+    - main
