@@ -1,11 +1,8 @@
 stages:
-  - test
+  - deploy
 
-variables:
-  SSH_PRIVATE_KEY: $SSH_PRIVATE_KEY
-
-test-connect:
-  stage: test
+deploy:
+  stage: deploy
   script:
     - echo "Running before script steps"
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > id_rsa
@@ -14,4 +11,9 @@ test-connect:
     - cp id_rsa ~/.ssh/id_rsa
     - chmod 700 ~/.ssh
     - ssh-keyscan -H $BASTION_HOST >> ~/.ssh/known_hosts
-    - ssh -i ~/.ssh/id_rsa ec2-user@$BASTION_HOST 'echo "shevedit" > ~/bostonis_filiali'
+    - ssh -i id_rsa ec2-user@$BASTION_HOST 'echo "shevedit" > ~/bostonis_filiali'
+  variables:
+    BASTION_HOST: $BASTION_HOST
+    SSH_PRIVATE_KEY: $SSH_PRIVATE_KEY
+  only:
+    - main
