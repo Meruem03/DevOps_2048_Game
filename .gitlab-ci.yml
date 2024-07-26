@@ -3,7 +3,7 @@ stages:
 
 before_script:
   - echo "Running before script steps"
-  - apk add --no-cache openssh-client
+  - apt-get update && apt-get install -y openssh-client
   - mkdir -p ~/.ssh
   - chmod 700 ~/.ssh
   - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
