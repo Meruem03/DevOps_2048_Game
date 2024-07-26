@@ -11,7 +11,8 @@ deploy:
     - cp id_rsa ~/.ssh/id_rsa
     - chmod 700 ~/.ssh
     - ssh-keyscan -H $BASTION_HOST >> ~/.ssh/known_hosts
-    - ssh -i id_rsa ec2-user@$BASTION_HOST 'echo "shevedit" > ~/bostonis_filiali'
+    - ssh -i id_rsa ec2-user@$BASTION_HOST 'echo "magari xar" > ~/elene'
+    - ansible-playbook -i inventory.ini playbook.yml
   variables:
     BASTION_HOST: $BASTION_HOST
     SSH_PRIVATE_KEY: $SSH_PRIVATE_KEY
