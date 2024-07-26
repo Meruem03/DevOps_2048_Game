@@ -1,0 +1,27 @@
+stages:
+  - test
+
+variables:
+  SSH_PRIVATE_KEY: $SSH_PRIVATE_KEY
+  BASTION_HOST: $BASTION_HOST
+
+test_ansible_and_create_file:
+  stage: test
+  script:
+    - echo "Installing SSH client..."
+    - apk add --no-cache openssh-client
+    - echo "Starting SSH agent..."
+    - eval $(ssh-agent -s)
+    - echo "Setting up SSH directory..."
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - echo "Adding bastion host to known hosts..."
+    - ssh-keyscan -H "$BASTION_HOST" >> ~/.ssh/known_hosts || true
+    - echo "Testing connectivity to bastion host..."
+    - ping -c 4 "$BASTION_HOST"
+    - echo "Checking if Ansible is installed on bastion host..."
+    - ssh -o StrictHostKeyChecking=no -o ConnectTimeout=10 -o ConnectionAttempts=5 ec2-user@"$BASTION_HOST" 'ansible --version'
+    - echo "Creating file on bastion host..."
+    - ssh -o StrictHostKeyChecking=no -o ConnectTimeout=10 -o ConnectionAttempts=5 ec2-user@"$BASTION_HOST" 'touch ~/bostonis_filiali'
