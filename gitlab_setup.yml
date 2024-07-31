@@ -1,0 +1,46 @@
+- name: Setup Bastion Host for GitLab Interaction
+  hosts: localhost
+  become: yes
+  gather_facts: true
+  vars:
+    gitlab_url: "https://gitlab.com/"
+    gitlab_project_id: "60288440"
+    gitlab_personal_access_token: "glpat-mCu_re3wN-dbX25H41nd"
+    gitlab_default_branch: "main"
+
+  tasks:
+    - name: Install required packages
+      yum:
+        name:
+          - curl
+          - jq
+        state: present
+
+    - name: Ensure GitLab Runner service is started and enabled
+      systemd:
+        name: gitlab-runner
+        state: started
+        enabled: yes
+
+    - name: Create pipeline trigger script
+      copy:
+        dest: /home/ec2-user/trigger_pipeline.sh
+        content: |
+          #!/bin/bash
+          GITLAB_API_URL="{{ gitlab_url }}api/v4/projects/{{ gitlab_project_id }}/pipeline"
+          GITLAB_TOKEN="{{ gitlab_personal_access_token }}"
+          BRANCH="{{ gitlab_default_branch }}"
+          curl -X POST \
+               -F token=$GITLAB_TOKEN \
+               -F ref=$BRANCH \
+               $GITLAB_API_URL
+        mode: '0755'
+        owner: ec2-user
+        group: ec2-user
+
+    - name: Ensure script is executable
+      file:
+        path: /home/ec2-user/trigger_pipeline.sh
+        mode: '0755'
+        owner: ec2-user
+        group: ec2-user
