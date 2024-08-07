@@ -16,7 +16,7 @@ deploy:
     - ssh-keyscan -H $BASTION_HOST >> ~/.ssh/known_hosts
     - ssh-keyscan -H 10.0.5.180 >> ~/.ssh/known_hosts
     - ssh-keyscan -H 10.0.6.122 >> ~/.ssh/known_hosts
-    # - pip3 install ansible
+    - pip3 install ansible
     - echo "hello TBC, it works" > ~/ilia
     - ansible-playbook -i inventory.ini playbook.yml
   variables:
