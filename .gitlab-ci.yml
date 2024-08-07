@@ -14,7 +14,7 @@ deploy:
     - cp id_rsa ~/.ssh/id_rsa
     - chmod 700 ~/.ssh
     - ssh-keyscan -H $BASTION_HOST >> ~/.ssh/known_hosts
-    - yum install -y ansible
+    - sudo yum install -y ansible
     - amazon-linux-extras install docker -y
     - systemctl start docker
     - usermod -aG docker ec2-user
