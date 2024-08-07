@@ -17,8 +17,8 @@ deploy:
     - ssh-keyscan -H 10.0.5.180 >> ~/.ssh/known_hosts
     - ssh-keyscan -H 10.0.6.122 >> ~/.ssh/known_hosts
     # - pip3 install ansible
-    - ssh -i id_rsa ec2-user@$BASTION_HOST 'echo "hello TBC, it works" > ~/ilia'
-    - ssh -i id_rsa ec2-user@$BASTION_HOST 'ansible-playbook -i inventory.ini playbook.yml'
+    - echo "hello TBC, it works" > ~/ilia
+    - ansible-playbook -i inventory.ini playbook.yml
   variables:
     BASTION_HOST: $BASTION_HOST
     SSH_PRIVATE_KEY: $SSH_PRIVATE_KEY
