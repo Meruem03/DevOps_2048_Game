@@ -7,17 +7,17 @@ deploy:
   stage: deploy
   script:
     - echo "Running before script steps"
-    - yum install -y openssh-clients
+    - yum install -y openssh-clients python3 python3-pip
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > id_rsa
     - chmod 600 id_rsa
     - mkdir -p ~/.ssh
     - cp id_rsa ~/.ssh/id_rsa
     - chmod 700 ~/.ssh
     - ssh-keyscan -H $BASTION_HOST >> ~/.ssh/known_hosts
-    - su -c "yum install -y ansible"
-    - su -c "amazon-linux-extras install docker -y"
-    - su -c "systemctl start docker"
-    - su -c "usermod -aG docker ec2-user"
+    - pip3 install ansible
+    - amazon-linux-extras install docker -y
+    - systemctl start docker
+    - usermod -aG docker ec2-user
     - chmod 400 /home/ec2-user/final_project_key.pem
     - ssh -i id_rsa ec2-user@$BASTION_HOST 'echo "hello TBC, it works" > ~/ilia'
     - ssh -i id_rsa ec2-user@$BASTION_HOST 'ansible-playbook -i inventory.ini playbook.yml'
