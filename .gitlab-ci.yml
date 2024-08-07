@@ -14,7 +14,10 @@ deploy:
     - cp id_rsa ~/.ssh/id_rsa
     - chmod 700 ~/.ssh
     - ssh-keyscan -H $BASTION_HOST >> ~/.ssh/known_hosts
+    - ssh-keyscan -H 10.0.5.180 >> ~/.ssh/known_hosts
+    - ssh-keyscan -H 10.0.6.122 >> ~/.ssh/known_hosts
     - pip3 install ansible
+    - chmod 400 /home/ec2-user/final_project_key.pem
     - ssh -i id_rsa ec2-user@$BASTION_HOST 'echo "hello TBC, it works" > ~/ilia'
     - ssh -i id_rsa ec2-user@$BASTION_HOST 'ansible-playbook -i inventory.ini playbook.yml'
   variables:
