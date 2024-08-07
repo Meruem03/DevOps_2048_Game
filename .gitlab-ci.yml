@@ -1,3 +1,5 @@
+image: amazonlinux:2
+
 stages:
   - deploy
 
@@ -11,15 +13,14 @@ deploy:
     - cp id_rsa ~/.ssh/id_rsa
     - chmod 700 ~/.ssh
     - ssh-keyscan -H $BASTION_HOST >> ~/.ssh/known_hosts
-    - sudo yum install -y ansible
-    - sudo amazon-linux-extras install docker -y
+    - yum install -y ansible
+    - amazon-linux-extras install docker -y
     - systemctl start docker
-    - sudo usermod -aG docker ec2-user
+    - usermod -aG docker ec2-user
     - chmod 400 /home/ec2-user/final_project_key.pem
     - ssh -i id_rsa ec2-user@$BASTION_HOST 'echo "hello TBC, it works" > ~/ilia'
     - ssh -i id_rsa ec2-user@$BASTION_HOST 'ansible-playbook -i inventory.ini playbook.yml'
   variables:
     BASTION_HOST: $BASTION_HOST
     SSH_PRIVATE_KEY: $SSH_PRIVATE_KEY
-  only:
-    - main
+  when: manual
