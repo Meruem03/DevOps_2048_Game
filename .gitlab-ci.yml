@@ -14,7 +14,7 @@ deploy:
     # - scp -i id_rsa -o StrictHostKeyChecking=no final_project_key.pem ec2-user@$BASTION_HOST:/home/ec2-user/final_project_key.pem
     - ssh -i id_rsa ec2-user@$BASTION_HOST 'chmod 400 /home/ec2-user/final_project_key.pem'
     - ssh -i id_rsa ec2-user@$BASTION_HOST 'echo "hello TBC, it works" > ~/ilia'
-    - ssh -i id_rsa ec2-user@$BASTION_HOST 'ansible-playbook -i /home/ec2-user/inventory.yml /home/ec2-user/playbook.yml'
+    - ssh -i id_rsa ec2-user@$BASTION_HOST 'ansible-playbook -i /home/ec2-user/inventory.ini /home/ec2-user/playbook.yml'
   variables:
     BASTION_HOST: $BASTION_HOST
     SSH_PRIVATE_KEY: $SSH_PRIVATE_KEY
